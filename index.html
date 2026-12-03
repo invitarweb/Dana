@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Dana</title>
+
+    <!-- Meta tags para redes sociales -->
+    <meta property="og:title" content="Mis XV Dana ">
+    <meta property="og:description" content="¡Te invito a celebrar conmigo este día tan especial!">
+    <meta property="og:image" content="https://invitarweb.github.io/Dana/f.png">
+    <meta property="og:url" content="https://invitarweb.github.io/Dana">
+    <meta property="og:type" content="website">
+
+    <!-- CSS Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flexslider@2.7.2/flexslider.css">
+    <link rel="stylesheet" href="awesome/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+
+    <link rel="stylesheet" type="text/css" href="util.css">
+    <link rel="stylesheet" type="text/css" href="filter.css">
+    <link rel="stylesheet" type="text/css" href="styles.css">
+
+    <!-- Estilos del formulario RSVP -->
+    <style>
+        .rsvp-wrap { padding: 20px 16px 30px; }
+        .rsvp-card {
+            max-width: 420px;
+            margin: 0 auto;
+            background: #fff;
+            border: 6px solid #d63a6f;
+            border-radius: 6px;
+            box-shadow: 0 0 0 3px #f4a9c3, 0 10px 30px rgba(214, 58, 111, .25);
+            padding: 26px 22px 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: left;
+        }
+        .rsvp-card h2 {
+            margin: 0 0 18px;
+            font-size: 28px;
+            font-weight: 800;
+            color: #222;
+        }
+        .rsvp-card label.rsvp-label {
+            display: block;
+            margin: 16px 0 8px;
+            font-size: 15px;
+            font-weight: 800;
+            color: #222;
+        }
+        .rsvp-card input[type="text"],
+        .rsvp-card select {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 16px;
+            color: #222;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .rsvp-card select { background: #ececec; border-color: #ececec; }
+        .rsvp-card input[type="text"]:focus,
+        .rsvp-card select:focus { border-color: #d63a6f; box-shadow: 0 0 0 3px rgba(214, 58, 111, .2); }
+        .rsvp-option { display: block; margin-bottom: 8px; cursor: pointer; }
+        .rsvp-option input { position: absolute; opacity: 0; pointer-events: none; }
+        .rsvp-option span {
+            display: block;
+            padding: 12px 14px;
+            font-size: 16px;
+            color: #555;
+            background: #ececec;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            transition: all .15s;
+        }
+        .rsvp-option input:checked + span {
+            color: #fff;
+            background: #d63a6f;
+            border-color: #b02456;
+            font-weight: 700;
+        }
+        .rsvp-option input:focus-visible + span { border-color: #d63a6f; }
+        .rsvp-btn {
+            display: block;
+            width: 100%;
+            margin-top: 22px;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            background: #e0185e;
+            border: 0;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #a80f45;
+        }
+        .rsvp-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #a80f45; }
+        .rsvp-note { margin: 12px 0 0; font-size: 11px; color: #777; text-align: center; }
+        .rsvp-error { display: none; margin-top: 10px; font-size: 13px; color: #c0123f; font-weight: 700; }
+    </style>
+</head>
+
+<body style="overflow-y: hidden; background: #DAD8D9;">
+
+    <div class="protector bg_white ">
+        <center class="protector-centrado  p_20    " id="sello">
+            <img src="sobre.png" class="w_100" >
+        </center>
+    </div>
+
+    <div class="content">
+
+        <div class="pst_relative  w_100 overflow_hidden">
+
+            <div class="pst_relative w_100">
+                <img class="w_100 no_touch " src="total2.webp">
+            </div>
+
+            <div class="pst_absolute hpx_150 w_100" style="top: 10.5%;  " id="play"></div>
+
+            <!--
+            <a class="pst_absolute hpx_150 w_100" style="bottom: 36.3%;  "
+            href="https://maps.app.goo.gl/EvBZp7rDdV2qdkyK6"  target="_blank"></a>
+
+            <a class="pst_absolute hpx_150 w_100" style="bottom: 34.5%;       "
+            href="https://maps.app.goo.gl/jRNdgsATXedLfddVA"  target="_blank"></a>
+
+            <a class="pst_absolute hpx_150 w_100" style="bottom: 4.7%;        "
+            href="https://api.whatsapp.com/send?phone=+5215630197973&text=Hola,%20confirmo%20mi%20asistencia%20a%20tu%20evento"  target="_blank"></a>-->
+
+        </div>
+
+        <div class=" w_100" style="top: 49.8%">
+            <center>
+                <br>
+                <h1 class="font_paris fspx_30 line_height_30 color_carmin m_0">Solo Faltan</h1>
+                <div class="text-center m_0">
+                    <div id="countdown" class="color_carmin font_charm"></div>
+                </div>
+                <br>
+            </center>
+        </div>
+
+        <div class=" w_100 " style="top: 37.5%">
+            <div style=" width: 100%; height: 80px; margin: 0px auto;">
+                <div class="flexslider m_0">
+                  <ul class="slides">
+                    <li><img src="f1.jpg" /></li>
+                    <li><img src="f2.jpg" /></li>
+                  </ul>
+                </div>
+            </div>
+        </div>
+        <div class="d_block hpx_320"></div>
+
+        <!-- AQUI EL FORMUALRIO  -->
+        <div class="rsvp-wrap">
+            <div class="rsvp-card">
+                <h2>RSVP</h2>
+
+                <form id="rsvpForm" novalidate>
+                    <label class="rsvp-label" for="rsvpNombre">Tu nombre</label>
+                    <input type="text" id="rsvpNombre" placeholder="Nombre y apellido" autocomplete="name" maxlength="80">
+
+                    <span class="rsvp-label">¿Nos acompañarás en la celebración?</span>
+                    <label class="rsvp-option">
+                        <input type="radio" name="asistencia" value="si">
+                        <span>¡Sí, ahí estaré!</span>
+                    </label>
+                    <label class="rsvp-option">
+                        <input type="radio" name="asistencia" value="no">
+                        <span>Lo siento, no podré asistir</span>
+                    </label>
+
+                    <div id="rsvpGuestsBox">
+                        <label class="rsvp-label" for="rsvpInvitados">¿Cuántos invitados?</label>
+                        <select id="rsvpInvitados">
+                            <option value="1">1 persona</option>
+                            <option value="2">2 personas</option>
+                            <option value="3">3 personas</option>
+                            <option value="4">4 personas</option>
+                            <option value="5">5 personas</option>
+                            <option value="6">6 personas</option>
+                        </select>
+                    </div>
+
+                    <div class="rsvp-error" id="rsvpError"></div>
+
+                    <button type="submit" class="rsvp-btn">Confirmar por WhatsApp</button>
+                   
+                    
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bd-footer pb-3" style="background: #DAD8D9;">
+
+            <br>
+            <iframe src="https://servemza.github.io/incrust/black.html" width="100%" height="auto" frameborder="0"></iframe>
+
+        </footer>
+
+        <div class="pst_fixed zdex_9999 p_30" id="controls">
+            <ul class="m_0 p_0 liststyle_none">
+                <li id="sound">
+                    <img src="sound_mute.svg" class="wpx_35 cur_pointer">
+                </li>
+
+            </ul>
+        </div>
+
+    </div>
+
+<!-- Scripts -->
+<script src="controller.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flexslider@2.7.2/jquery.flexslider-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/countdown/2.6.0/countdown.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+
+<!-- Primero cargar JS de lightGallery -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/lightgallery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/thumbnail/lg-thumbnail.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/zoom/lg-zoom.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+
+var audio = new Audio('audio.mp3');
+audio.loop = true;
+audio.volume = 0.5;
+
+var targetDate = new Date("Mar 28, 2027 20:00:00").getTime();
+var countdownTimer = countdown(
+    targetDate,
+    function(ts) {
+        var countdownText = `
+            <div class="time-container mr_10">
+                <span class="fspx_30">${ts.days}</span>
+                <p>Días</p>
+            </div>
+            <div class="time-container mr_10">
+                <span class="fspx_30">${ts.hours}</span>
+                <p>Horas</p>
+            </div>
+            <div class="time-container mr_10">
+                <span class="fspx_30">${ts.minutes}</span>
+                <p>Minutos</p>
+            </div>
+            <div class="time-container">
+                <span class="fspx_30">${ts.seconds}</span>
+                <p>Segundos</p>
+            </div>
+        `;
+
+        document.getElementById("countdown").innerHTML = countdownText;
+    },
+    countdown.DAYS | countdown.HOURS | countdown.MINUTES | countdown.SECONDS
+);
+
+let muted = false;
+$('#sound,#play').click(() => {
+
+    muted = !muted;
+    if (muted) {
+        audio.play();
+    } else {
+        audio.pause();
+    }
+    $('#sound').find('img').attr('src', muted ? 'sound.svg' : 'sound_mute.svg');
+
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    floatingController.register('#controls', '.content', {
+        width: 80,
+        customPosition: (element, container, breakpoint) => {
+            const rect = container.getBoundingClientRect();
+            element.style.right = rect.left + 'px';
+            element.style.bottom = '0px';
+        }
+    });
+
+});
+
+$('.flexslider').flexslider({
+    animation: "fade",
+    slideshow: true,
+    slideshowSpeed: 1500,
+    animationSpeed: 600,
+    pauseOnHover: false,
+    controlNav: true,
+    directionNav: true
+
+});
+
+document.getElementById("sello").addEventListener("click", function() {
+
+    audio.play();
+
+    $('body').css('overflow-y', 'auto');
+    document.querySelector(".protector").style.display = "none";
+
+    $('#sound').find('img').attr('src', 'sound.svg');
+    muted = !muted;
+
+
+
+    $(window).scrollTop(0);
+
+
+});
+
+
+$(window).scrollTop(0);
+
+
+
+/* ===== Formulario RSVP por WhatsApp ===== */
+(function () {
+    var WHATSAPP_NUMBER = "+5215540089665"; // código de país + número, sin + ni espacios
+    var EVENTO = "los XV de Dana";
+
+    var form = document.getElementById('rsvpForm');
+    var nombre = document.getElementById('rsvpNombre');
+    var invitados = document.getElementById('rsvpInvitados');
+    var guestsBox = document.getElementById('rsvpGuestsBox');
+    var error = document.getElementById('rsvpError');
+
+    // Oculta "invitados" si no asistirá
+    form.querySelectorAll('input[name="asistencia"]').forEach(function (r) {
+        r.addEventListener('change', function () {
+            guestsBox.style.display = (r.value === 'no' && r.checked) ? 'none' : 'block';
+        });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var sel = form.querySelector('input[name="asistencia"]:checked');
+        var nom = nombre.value.trim();
+
+        if (!nom) { return showError('Por favor escribe tu nombre.'); }
+        if (!sel) { return showError('Por favor indica si nos acompañarás.'); }
+        error.style.display = 'none';
+
+        var msg;
+        if (sel.value === 'si') {
+            msg = 'Hola, soy ' + nom + ' y confirmo mi asistencia a ' + EVENTO +
+                  '. Asistiremos ' + invitados.value + ' persona(s). ¡Gracias por la invitación!';
+        } else {
+            msg = 'Hola, soy ' + nom + '. Lamentablemente no podré asistir a ' + EVENTO +
+                  '. ¡Gracias por la invitación y que la pasen increíble!';
+        }
+
+        var url = 'https://api.whatsapp.com/send?phone=' + WHATSAPP_NUMBER +
+                  '&text=' + encodeURIComponent(msg);
+        window.open(url, '_blank');
+    });
+
+    function showError(t) {
+        error.textContent = t;
+        error.style.display = 'block';
+    }
+})();
+
+</script>
+</body>
+</html>
